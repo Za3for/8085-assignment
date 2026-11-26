@@ -1,0 +1,28 @@
+; Name: Moamen Hisham
+; Student ID: 2025002089
+; Section: 3
+; Question: Q3 - Count Even and Odd Numbers
+
+; Input : 2500H = N (length, N >= 1), array starts at 2501H
+; Output: 2600H = count of even numbers, 2601H = count of odd numbers
+; An even number has bit 0 = 0, an odd number has bit 0 = 1.
+
+        LDA 2500H       ; A = N
+        MOV C,A         ; C = loop counter
+        LXI H,2501H     ; HL points to first array element
+        MVI D,00H       ; D = even count
+        MVI E,00H       ; E = odd count
+LOOP:   MOV A,M         ; A = current element
+        ANI 01H         ; keep only bit 0
+        JNZ ODD         ; bit 0 = 1 -> odd
+        INR D           ; otherwise even
+        JMP NEXT
+ODD:    INR E
+NEXT:   INX H           ; point to next element
+        DCR C           ; one fewer element left
+        JNZ LOOP        ; repeat until C = 0
+        MOV A,D
+        STA 2600H       ; store even count
+        MOV A,E
+        STA 2601H       ; store odd count
+        HLT
